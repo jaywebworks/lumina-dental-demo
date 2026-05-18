@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Dental Studio — Elite Cosmetic Dentistry, Beverly Hills</title>
+  <meta name="description" content="Lumina Dental Studio. Elite cosmetic dentistry for discerning clients. Veneers, Invisalign Elite, smile design. Private consultations in Beverly Hills.">
+  <meta name="theme-color" content="#0C2A38">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C2A38'/%3E%3Cpath d='M16 4C17 12 20 15 28 16C20 17 17 20 16 28C15 20 12 17 4 16C12 15 15 12 16 4Z' fill='%23D2BA7B'/%3E%3C/svg%3E">
+
+  <!-- Social / Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lumina Dental Studio">
+  <meta property="og:title" content="Lumina Dental Studio — Elite Cosmetic Dentistry">
+  <meta property="og:description" content="Elite cosmetic dentistry for discerning clients. Veneers, Invisalign Elite, and full smile design — by private appointment in Beverly Hills.">
+  <meta property="og:image" content="images/clinic.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lumina Dental Studio — Elite Cosmetic Dentistry">
+  <meta name="twitter:description" content="Elite cosmetic dentistry for discerning clients. By private appointment in Beverly Hills.">
+  <meta name="twitter:image" content="images/clinic.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ━━━━ DESIGN TOKENS — "Glacier" light-blue editorial ━━━━ */
+    :root {
+      --ice:        #E9F0F4;
+      --cream:      #F8FBFC;
+      --mist:       #D4E3EA;
+      --ink:        #19282F;
+      --ink-soft:   #5A6873;
+      --line:       rgba(25,40,47,.13);
+
+      --blue:       #357EA6;
+      --blue-d:     #143A4C;
+      --blue-dd:    #0C2A38;
+      --blue-l:     #4E97BE;
+      --gilt:       #B89B5E;
+      --gilt-l:     #D2BA7B;
+
+      --ice-soft:   rgba(233,240,244,.78);
+
+      --navy:var(--ice); --navy-mid:var(--cream); --navy-lt:var(--mist);
+      --ivory:var(--ink); --gray-hi:#3F4D54; --gray-mid:#74828B;
+      --gold:var(--blue); --gold-lt:var(--blue-l); --gold-dim:rgba(53,126,166,.16);
+      --emerald:var(--blue);
+
+      --serif: 'Fraunces', Georgia, serif;
+      --sans:  'Jost', system-ui, sans-serif;
+
+      --ease-lux:   cubic-bezier(.16,1,.3,1);
+      --ease-drift: cubic-bezier(.25,.46,.45,.94);
+      --t: all .6s var(--ease-lux);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body {
+      background:var(--ice); color:var(--ink);
+      font-family:var(--sans); font-weight:300;
+      overflow-x:hidden; cursor:none;
+      -webkit-font-smoothing:antialiased;
+    }
+    ::selection { background:var(--blue); color:var(--cream); }
+
+    /* ━━━━ PAGE-LOAD CURTAIN ━━━━ */
+    #curtain {
+      position:fixed; inset:0; z-index:10000;
+      background:var(--blue-dd);
+      display:flex; align-items:center; justify-content:center;
+      animation:curtainOut 1.5s var(--ease-lux) .65s forwards;
+    }
+    .curtain-mark {
+      font-family:var(--serif); font-size:2.6rem; color:var(--gilt-l);
+      animation:markIn 2s var(--ease-lux) forwards;
+    }
+    @keyframes markIn {
+      0%{opacity:0;transform:scale(.6) rotate(-20deg)}
+      38%{opacity:1;transform:scale(1) rotate(0)}
+      72%{opacity:1;transform:scale(1)}
+      100%{opacity:0;transform:scale(1.25)}
+    }
+    @keyframes curtainOut {
+      0%{clip-path:inset(0 0 0 0)}
+      100%{clip-path:inset(0 0 100% 0)}
+    }
+    @media(prefers-reduced-motion:reduce){ #curtain{display:none} }
+
+    /* ━━━━ SCROLL PROGRESS ━━━━ */
+    #progress {
+      position:fixed; top:0; left:0; height:2px; width:0;
+      background:linear-gradient(90deg,var(--blue),var(--gilt));
+      z-index:9999; transition:width .12s linear;
+    }
+
+    /* ━━━━ GRAIN ━━━━ */
+    .grain {
+      position:fixed; inset:0; z-index:9000; pointer-events:none;
+      opacity:.36; mix-blend-mode:multiply;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+    }
+
+    /* ━━━━ CURSOR ━━━━ */
+    #cursor {
+      width:7px; height:7px; background:var(--blue); border-radius:50%;
+      position:fixed; top:0; left:0; pointer-events:none; z-index:9999;
+      will-change:transform;
+    }
+    #cursor-ring {
+      width:34px; height:34px; border:1px solid rgba(53,126,166,.5); border-radius:50%;
+      position:fixed; top:0; left:0; pointer-events:none; z-index:9998;
+      transition:width .35s, height .35s, border-color .3s, background .3s;
+      will-change:transform;
+    }
+    body.chov #cursor      { opacity:.5; }
+    body.chov #cursor-ring { width:54px; height:54px; border-color:rgba(184,155,94,.65); background:rgba(184,155,94,.07); }
+    body.on-dark #cursor      { background:var(--gilt-l); }
+    body.on-dark #cursor-ring { border-color:rgba(210,186,123,.5); }
+
+    /* ━━━━ SHARED ATOMS ━━━━ */
+    .eyebrow {
+      font-size:.64rem; font-weight:400; letter-spacing:.34em; text-transform:uppercase;
+      color:var(--blue); display:flex; align-items:center; gap:14px;
+    }
+    .eyebrow::before { content:''; width:34px; height:1px; background:var(--gilt); flex-shrink:0; }
+    .eyebrow.c { justify-content:center; }
+    .eyebrow.c::after { content:''; width:34px; height:1px; background:var(--gilt); flex-shrink:0; }
+
+    h2.headline {
+      font-family:var(--serif); font-size:clamp(2.5rem,4.2vw,4.4rem);
+      font-weight:300; line-height:1.08; color:var(--ink);
+      font-optical-sizing:auto; letter-spacing:-.01em;
+    }
+    h2.headline em { font-style:italic; color:var(--blue); font-weight:400; }
+
+    .btn {
+      font-family:var(--sans);
+      font-size:.69rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
+      padding:18px 46px; border:none; cursor:none; text-decoration:none;
+      display:inline-block; position:relative; overflow:hidden; transition:var(--t);
+    }
+    .btn-gold {
+      color:var(--cream); background:var(--blue);
+      transition:transform .32s var(--ease-lux), background-color .5s;
+    }
+    .btn-gold::after {
+      content:''; position:absolute; inset:0; background:var(--blue-l);
+      transform:scaleX(0); transform-origin:left; transition:transform .45s var(--ease-lux); z-index:0;
+    }
+    .btn-gold:hover::after { transform:scaleX(1); }
+    .btn-gold span { position:relative; z-index:1; }
+    .btn-ghost {
+      color:var(--ink); background:transparent;
+      border:1px solid rgba(25,40,47,.26);
+    }
+    .btn-ghost:hover { border-color:var(--blue); color:var(--blue); }
+
+    .reveal { opacity:0; }
+
+    /* ━━━━ NAV ━━━━ */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      padding:30px 80px; display:flex; align-items:center; justify-content:space-between;
+      transition:padding .5s var(--ease-lux), background .5s, border-color .5s;
+      border-bottom:1px solid transparent;
+    }
+    nav.sc {
+      padding:16px 80px;
+      background:rgba(248,251,252,.9);
+      backdrop-filter:blur(22px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-logo {
+      font-family:var(--serif); font-size:1.12rem; font-weight:400;
+      letter-spacing:.2em; text-transform:uppercase; color:var(--cream);
+      text-decoration:none; display:flex; align-items:center; gap:9px;
+      white-space:nowrap; transition:color .5s, transform .3s var(--ease-lux);
+    }
+    nav.sc .nav-logo { color:var(--ink); }
+    .nav-star { color:var(--gilt-l); }
+    nav.sc .nav-star { color:var(--gilt); }
+    .nav-links { display:flex; gap:42px; list-style:none; }
+    .nav-links a {
+      font-size:.69rem; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--ice-soft); text-decoration:none; transition:color .3s; position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; left:0; bottom:-5px; width:100%; height:1px;
+      background:currentColor; transform:scaleX(0); transform-origin:right;
+      transition:transform .42s var(--ease-lux);
+    }
+    .nav-links a:hover::after { transform:scaleX(1); transform-origin:left; }
+    nav.sc .nav-links a { color:var(--ink-soft); }
+    .nav-links a:hover { color:var(--gilt-l); }
+    nav.sc .nav-links a:hover { color:var(--blue); }
+    .nav-book {
+      font-size:.66rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--cream); background:var(--blue); padding:13px 28px;
+      border:none; cursor:none; text-decoration:none;
+      transition:transform .32s var(--ease-lux), background-color .5s;
+      white-space:nowrap; flex-shrink:0;
+    }
+    .nav-book:hover { background:var(--blue-l); }
+
+    /* ━━━━ HERO ━━━━ */
+    #hero {
+      position:relative; width:100vw; height:100vh;
+      overflow:hidden; display:flex; align-items:center;
+      background:var(--blue-dd);
+    }
+    #hbg {
+      position:absolute; top:-20%; bottom:-20%; left:0; right:0;
+      background:url('./images/clinic.webp') center/cover no-repeat;
+      will-change:transform; transform-origin:center;
+      filter:saturate(.9) brightness(1.02);
+    }
+    .h-overlay {
+      position:absolute; inset:0;
+      background:
+        linear-gradient(104deg, var(--blue-dd) 0%, rgba(12,42,56,.93) 32%, rgba(12,42,56,.56) 62%, rgba(12,42,56,.18) 100%),
+        linear-gradient(180deg, rgba(12,42,56,.48) 0%, transparent 26%, transparent 62%, rgba(12,42,56,.76) 100%);
+    }
+    .h-wave {
+      position:absolute; inset:0; pointer-events:none;
+      background:radial-gradient(ellipse 50% 60% at 78% 42%, rgba(78,151,190,.32) 0%, transparent 70%);
+    }
+    .hero-wrap { position:relative; z-index:2; padding:0 84px; max-width:880px; width:100%; }
+    #h-eye {
+      font-size:.64rem; letter-spacing:.34em; text-transform:uppercase; color:var(--gilt-l);
+      display:flex; align-items:center; gap:14px; margin-bottom:30px;
+      opacity:0; transform:translateY(16px); filter:blur(6px);
+    }
+    #h-eye::before { content:''; width:36px; height:1px; background:var(--gilt); }
+    #h-h1 {
+      font-family:var(--serif); font-size:clamp(3.7rem,7vw,7rem);
+      font-weight:300; line-height:1.03; color:var(--cream); margin-bottom:34px;
+      font-optical-sizing:auto; letter-spacing:-.015em; opacity:0;
+    }
+    #h-h1 em { display:block; font-style:italic; font-weight:400; color:var(--gilt-l); }
+    #h-h1 .wd { display:inline-block; }
+    #h-p {
+      font-size:1rem; font-weight:300; line-height:1.85; color:var(--ice-soft);
+      max-width:440px; margin-bottom:50px;
+      opacity:0; transform:translateY(16px); filter:blur(6px);
+    }
+    #h-acts { display:flex; gap:22px; opacity:0; transform:translateY(16px); }
+    #hero .btn-ghost { color:var(--cream); border-color:rgba(233,240,244,.34); }
+    #hero .btn-ghost:hover { border-color:var(--gilt-l); color:var(--gilt-l); }
+
+    .h-scroll {
+      position:absolute; bottom:50px; left:84px; z-index:2;
+      display:flex; align-items:flex-end; gap:14px; opacity:0;
+    }
+    .h-scroll-line {
+      width:1px; height:60px;
+      background:linear-gradient(to bottom,transparent,var(--gilt-l));
+      animation:sp 2.2s ease-in-out infinite;
+    }
+    @keyframes sp { 0%,100%{opacity:.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.12)} }
+    .h-scroll-lbl {
+      font-size:.57rem; letter-spacing:.3em; text-transform:uppercase; color:var(--ice-soft);
+      writing-mode:vertical-rl; transform:rotate(180deg);
+    }
+    .h-stats {
+      position:absolute; bottom:50px; right:84px; z-index:2;
+      display:flex; gap:48px; opacity:0;
+    }
+    .stat { text-align:right; }
+    .stat-n { font-family:var(--serif); font-size:2.3rem; font-weight:300; color:var(--cream); line-height:1; }
+    .stat-n em { color:var(--gilt-l); font-style:italic; }
+    .stat-l { font-size:.57rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ice-soft); margin-top:6px; }
+
+    .particles { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .pt {
+      position:absolute; border-radius:50%; background:var(--gilt-l); opacity:0;
+      animation:fu var(--d,8s) var(--e,0s) ease-in-out infinite;
+    }
+    @keyframes fu {
+      0%{opacity:0;transform:translateY(0)} 15%{opacity:var(--op,.3)}
+      85%{opacity:var(--op,.3)} 100%{opacity:0;transform:translateY(-90px)}
+    }
+
+    /* ━━━━ MARQUEE ━━━━ */
+    .marquee { background:var(--blue); padding:15px 0; overflow:hidden; position:relative; z-index:10; }
+    .mq-track { display:flex; white-space:nowrap; animation:mq 36s linear infinite; }
+    .mq-item {
+      font-size:.63rem; font-weight:500; letter-spacing:.24em; text-transform:uppercase;
+      color:var(--cream); padding:0 50px; flex-shrink:0;
+      display:flex; align-items:center; gap:50px;
+    }
+    .mq-dot { width:3px; height:3px; background:var(--gilt-l); border-radius:50%; }
+    @keyframes mq { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* ━━━━ PHILOSOPHY ━━━━ */
+    #philosophy {
+      position:relative; min-height:100vh;
+      display:flex; align-items:center; overflow:hidden; background:var(--ice);
+    }
+    #phil-bg {
+      position:absolute; top:-20%; bottom:-20%; left:0; right:0;
+      background:url('./images/corridor.webp') center/cover no-repeat;
+      will-change:transform;
+    }
+    .phil-ov {
+      position:absolute; inset:0;
+      background:
+        linear-gradient(100deg, var(--ice) 0%, var(--ice) 26%, rgba(233,240,244,.86) 46%, rgba(233,240,244,.4) 74%, rgba(233,240,244,.08) 100%),
+        linear-gradient(180deg, rgba(233,240,244,.6) 0%, transparent 30%, transparent 70%, rgba(233,240,244,.7) 100%);
+    }
+    .phil-wrap { position:relative; z-index:2; max-width:1300px; margin:0 auto; padding:160px 84px; width:100%; }
+    .phil-text { max-width:580px; }
+    .phil-h {
+      font-family:var(--serif); font-size:clamp(2.7rem,4.4vw,4.8rem);
+      font-weight:300; line-height:1.08; color:var(--ink); margin:26px 0 32px;
+      font-optical-sizing:auto; letter-spacing:-.015em;
+    }
+    .phil-h em { font-style:italic; color:var(--blue); display:block; font-weight:400; }
+    .phil-text p { font-size:1rem; font-weight:300; line-height:1.95; color:var(--ink-soft); margin-bottom:22px; }
+
+    /* ━━━━ CINEMATIC BANDS ━━━━ */
+    .cine {
+      position:relative; min-height:540px; height:80vh;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center; overflow:hidden;
+    }
+    .cine-bg {
+      position:absolute; top:-20%; bottom:-20%; left:0; right:0;
+      background-size:cover; background-position:center; will-change:transform;
+    }
+    .cine-scrim {
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 76% 70% at 50% 50%, rgba(233,240,244,.08) 0%, rgba(233,240,244,.72) 100%),
+        linear-gradient(180deg, rgba(233,240,244,.6) 0%, transparent 22%, transparent 78%, rgba(233,240,244,.72) 100%);
+    }
+    .cine-inner { position:relative; z-index:2; max-width:900px; padding:0 40px; }
+    .cine-h {
+      font-family:var(--serif); font-size:clamp(2.2rem,3.7vw,3.7rem);
+      font-weight:300; line-height:1.16; color:var(--ink); margin-top:20px;
+      font-optical-sizing:auto; letter-spacing:-.01em;
+    }
+    .cine-h em { font-style:italic; color:var(--blue); font-weight:400; }
+    .cine.dark { background:var(--blue-dd); }
+    .cine.dark .cine-scrim {
+      background:
+        radial-gradient(ellipse 78% 72% at 50% 50%, rgba(12,42,56,.18) 0%, rgba(12,42,56,.82) 100%),
+        linear-gradient(180deg, rgba(12,42,56,.55) 0%, transparent 26%, transparent 74%, rgba(12,42,56,.7) 100%);
+    }
+    .cine.dark .cine-h { color:var(--cream); }
+    .cine.dark .cine-h em { color:var(--gilt-l); }
+    .cine.dark .eyebrow { color:var(--gilt-l); }
+    .cine.dark .eyebrow::before, .cine.dark .eyebrow::after { background:var(--gilt); }
+
+    /* ━━━━ SERVICES ━━━━ */
+    #services { position:relative; padding:160px 0; overflow:hidden; background:var(--ice); }
+    #svc-bg { display:none; }
+    .svc-wrap { position:relative; z-index:2; max-width:1300px; margin:0 auto; padding:0 84px; }
+    .svc-head { text-align:center; margin-bottom:80px; }
+    .svc-head .eyebrow { justify-content:center; }
+    .svc-head .eyebrow::after { content:''; width:34px; height:1px; background:var(--gilt); flex-shrink:0; }
+
+    .svc-grid {
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:1px; background:var(--line); border:1px solid var(--line);
+    }
+    .scard {
+      background:var(--cream); padding:52px 38px;
+      position:relative; overflow:hidden; transition:var(--t); cursor:none;
+    }
+    .scard::after {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+      background:var(--blue); transform:scaleX(0); transition:transform .4s var(--ease-lux);
+    }
+    .scard:hover { background:#fff; transform:translateY(-7px); box-shadow:0 32px 54px -30px rgba(12,42,56,.42); z-index:2; }
+    .scard:hover::after { transform:scaleX(1); }
+    .scard-num { font-family:var(--serif); font-size:.78rem; font-style:italic; letter-spacing:.1em; color:var(--gilt); margin-bottom:34px; }
+    .scard-icon { width:42px; height:42px; margin-bottom:26px; }
+    .scard-icon svg { fill:none; stroke:var(--blue); stroke-width:1.2; width:42px; height:42px; }
+    .scard-name { font-family:var(--serif); font-size:1.62rem; font-weight:400; color:var(--ink); margin-bottom:13px; line-height:1.18; }
+    .scard-desc { font-size:.84rem; font-weight:300; line-height:1.8; color:var(--ink-soft); }
+    .scard-link {
+      display:inline-flex; align-items:center; gap:8px; margin-top:26px;
+      font-size:.62rem; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--blue); text-decoration:none; transition:gap .3s; font-weight:500;
+    }
+    .scard-link:hover { gap:15px; }
+
+    /* ━━━━ TRANSFORMATION ━━━━ */
+    #transformation { position:relative; padding:160px 0; background:var(--mist); }
+    .xf-wrap { max-width:1300px; margin:0 auto; padding:0 84px; }
+    .xf-head { text-align:center; margin-bottom:64px; }
+    .xf-head .eyebrow { justify-content:center; }
+    .xf-head .eyebrow::after { content:''; width:34px; height:1px; background:var(--gilt); flex-shrink:0; }
+    .xf-figure {
+      position:relative; max-width:1060px; margin:0 auto;
+      padding:14px; background:var(--cream); border:1px solid var(--line);
+      box-shadow:0 40px 80px -30px rgba(12,42,56,.4);
+    }
+    .xf-figure img { display:block; width:100%; }
+    .xf-figure::after {
+      content:''; position:absolute; top:14px; bottom:14px; left:50%;
+      width:1px; background:rgba(248,251,252,.7); transform:translateX(-50%); pointer-events:none;
+    }
+    .xf-tag {
+      position:absolute; bottom:32px;
+      font-size:.6rem; letter-spacing:.22em; text-transform:uppercase;
+      background:rgba(12,42,56,.9); backdrop-filter:blur(6px);
+      padding:9px 17px; color:var(--ice-soft);
+    }
+    .xf-tag.bf { left:32px; }
+    .xf-tag.af { right:32px; color:var(--gilt-l); }
+    .xf-note {
+      text-align:center; margin-top:28px;
+      font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-soft);
+    }
+
+    /* ━━━━ AUTHORITY ━━━━ */
+    #authority { position:relative; height:280vh; }
+    .auth-pin {
+      position:sticky; top:0; height:100vh;
+      display:flex; align-items:center; overflow:hidden;
+      background:var(--blue-dd);
+    }
+    .auth-bg {
+      position:absolute; inset:0;
+      background:radial-gradient(ellipse 60% 70% at 72% 42%, rgba(78,151,190,.32) 0%, transparent 68%);
+    }
+    .auth-ov {
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(12,42,56,.4) 0%, transparent 35%, transparent 65%, rgba(12,42,56,.55) 100%);
+    }
+    .auth-wrap { position:relative; z-index:2; max-width:1300px; margin:0 auto; width:100%; overflow:hidden; }
+    .auth-panels { display:flex; width:300%; }
+    .auth-panel { width:33.333%; padding-left:84px; padding-right:14%; }
+    .auth-bignum {
+      font-family:var(--serif); font-size:clamp(6rem,14vw,15rem);
+      font-weight:300; font-style:italic; color:rgba(184,155,94,.26); line-height:1; display:block;
+      margin-bottom:-6px;
+    }
+    .auth-title {
+      font-family:var(--serif); font-size:clamp(2rem,3.5vw,3.9rem);
+      font-weight:300; color:var(--cream); margin-bottom:20px; line-height:1.13;
+      font-optical-sizing:auto; letter-spacing:-.01em;
+    }
+    .auth-title em { font-style:italic; color:var(--gilt-l); font-weight:400; }
+    .auth-body { font-size:1rem; font-weight:300; line-height:1.92; color:var(--ice-soft); max-width:500px; }
+    .auth-dots { position:absolute; bottom:50px; left:84px; display:flex; gap:8px; }
+    .auth-dot { width:24px; height:2px; background:rgba(233,240,244,.22); transition:all .4s; }
+    .auth-dot.on { background:var(--gilt-l); width:46px; }
+
+    /* ━━━━ TESTIMONIALS ━━━━ */
+    #testimonials { position:relative; padding:160px 0; overflow:hidden; background:var(--ice); }
+    .testi-bg {
+      position:absolute; top:-20%; bottom:-20%; left:0; right:0;
+      background:url('./images/marble.webp') center/cover no-repeat; opacity:.5;
+      will-change:transform;
+    }
+    .testi-bg::after {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 75% 70% at 50% 45%, rgba(233,240,244,.55) 0%, var(--ice) 100%);
+    }
+    .testi-wrap { position:relative; z-index:2; max-width:1300px; margin:0 auto; padding:0 84px; }
+    .testi-head { text-align:center; margin-bottom:74px; }
+    .testi-head .eyebrow { justify-content:center; }
+    .testi-head .eyebrow::after { content:''; width:34px; height:1px; background:var(--gilt); flex-shrink:0; }
+    .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+    .tcard { background:var(--cream); padding:54px 44px; position:relative; transition:var(--t); }
+    .tcard:hover { transform:translateY(-7px); box-shadow:0 32px 54px -30px rgba(12,42,56,.4); z-index:2; }
+    .tcard-stars { position:absolute; top:50px; right:44px; display:flex; gap:3px; }
+    .tcard-stars span { color:var(--gilt); font-size:.72rem; }
+    .tcard-q { font-family:var(--serif); font-size:5rem; font-style:italic; color:var(--blue); line-height:.4; margin-bottom:18px; opacity:.32; }
+    .tcard-text {
+      font-family:var(--serif); font-size:1.16rem; font-weight:400;
+      font-style:italic; line-height:1.7; color:var(--ink); margin-bottom:34px;
+    }
+    .tcard-author { display:flex; align-items:center; gap:14px; }
+    .tcard-av {
+      width:46px; height:46px; border-radius:50%;
+      background:var(--blue); display:flex; align-items:center; justify-content:center;
+      font-family:var(--serif); font-size:1.1rem; font-style:italic; color:var(--cream); flex-shrink:0;
+    }
+    .tcard-name { font-size:.86rem; font-weight:500; color:var(--ink); }
+    .tcard-role { font-size:.71rem; font-weight:300; color:var(--ink-soft); margin-top:2px; }
+
+    /* ━━━━ PRICING ━━━━ */
+    #pricing { position:relative; padding:160px 0; overflow:hidden; background:var(--mist); }
+    .pricing-bg {
+      position:absolute; top:-20%; bottom:-20%; left:0; right:0;
+      background:url('./images/marble.webp') center/cover no-repeat; opacity:.42;
+      will-change:transform;
+    }
+    .pricing-bg::after {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 80% 75% at 50% 45%, rgba(212,227,234,.5) 0%, var(--mist) 100%);
+    }
+    .pricing-wrap { position:relative; z-index:2; max-width:1300px; margin:0 auto; padding:0 84px; }
+    .pricing-head { text-align:center; margin-bottom:74px; }
+    .pricing-head .eyebrow { justify-content:center; }
+    .pricing-head .eyebrow::after { content:''; width:34px; height:1px; background:var(--gilt); flex-shrink:0; }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+    .pcard { background:var(--cream); padding:62px 44px; position:relative; cursor:none; transition:var(--t); }
+    .pcard:hover { transform:translateY(-9px); box-shadow:0 36px 60px -32px rgba(12,42,56,.46); z-index:2; }
+    .pcard.feat { background:var(--blue-d); }
+    .pcard.feat::before {
+      content:'Most Selected'; position:absolute; top:0; left:50%; transform:translateX(-50%);
+      background:var(--gilt); color:var(--blue-dd); font-size:.56rem; font-weight:500;
+      letter-spacing:.2em; text-transform:uppercase; padding:8px 26px;
+    }
+    .ptier { font-size:.62rem; letter-spacing:.28em; text-transform:uppercase; color:var(--blue); margin-bottom:16px; }
+    .pcard.feat .ptier { color:var(--gilt-l); }
+    .pname { font-family:var(--serif); font-size:2rem; font-weight:300; color:var(--ink); margin-bottom:10px; }
+    .pcard.feat .pname { color:var(--cream); }
+    .pprice { font-family:var(--serif); font-size:.98rem; font-weight:300; font-style:italic; color:var(--ink-soft); margin-bottom:38px; }
+    .pcard.feat .pprice { color:var(--ice-soft); }
+    .phr { height:1px; background:var(--line); margin-bottom:34px; }
+    .pcard.feat .phr { background:rgba(233,240,244,.16); }
+    .plist { list-style:none; margin-bottom:42px; }
+    .plist li {
+      font-size:.84rem; font-weight:300; color:var(--ink-soft);
+      padding:9px 0; border-bottom:1px solid var(--line);
+      display:flex; align-items:center; gap:10px;
+    }
+    .pcard.feat .plist li { color:var(--ice-soft); border-bottom-color:rgba(233,240,244,.1); }
+    .plist li::before { content:'—'; color:var(--gilt); flex-shrink:0; }
+    .pbtn {
+      display:block; text-align:center; font-size:.67rem; font-weight:500;
+      letter-spacing:.18em; text-transform:uppercase; color:var(--cream);
+      background:var(--blue); padding:16px 30px; text-decoration:none;
+      border:none; cursor:none; width:100%; transition:var(--t);
+    }
+    .pbtn.out { background:transparent; color:var(--blue); border:1px solid rgba(53,126,166,.32); }
+    .pcard.feat .pbtn { background:var(--gilt); color:var(--blue-dd); }
+    .pbtn:hover { background:var(--blue-l); color:var(--cream); }
+    .pcard.feat .pbtn:hover { background:var(--gilt-l); color:var(--blue-dd); }
+
+    /* ━━━━ BOOKING ━━━━ */
+    #booking { position:relative; padding:160px 0; overflow:hidden; background:var(--ice); }
+    .bk-bg {
+      position:absolute; top:-20%; bottom:-20%; left:0; right:0;
+      background:url('./images/clinic.webp') center/cover no-repeat; opacity:.18;
+      will-change:transform;
+    }
+    .bk-bg::after {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 62% 58% at 50% 42%, rgba(233,240,244,.4) 0%, var(--ice) 100%);
+    }
+    .bk-wrap { position:relative; z-index:2; max-width:860px; margin:0 auto; padding:0 84px; text-align:center; }
+    .bk-head { margin-bottom:60px; }
+    .bk-head .eyebrow { justify-content:center; }
+    .bk-head .eyebrow::after { content:''; width:34px; height:1px; background:var(--gilt); flex-shrink:0; }
+
+    .funnel-box {
+      background:var(--cream); border:1px solid var(--line);
+      box-shadow:0 50px 90px -40px rgba(12,42,56,.45);
+      padding:68px 60px; text-align:left;
+    }
+    .fsteps { display:flex; align-items:center; justify-content:center; margin-bottom:52px; }
+    .fstep-dot {
+      width:34px; height:34px; border-radius:50%;
+      border:1px solid rgba(53,126,166,.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size:.63rem; font-weight:500; color:var(--ink-soft); transition:var(--t);
+    }
+    .fstep-dot.on { background:var(--blue); border-color:var(--blue); color:var(--cream); }
+    .fstep-dot.dn { background:rgba(53,126,166,.14); border-color:var(--blue); color:var(--blue); }
+    .fstep-line { width:78px; height:1px; background:var(--line); }
+
+    .fpanel { display:none; }
+    .fpanel.on { display:block; }
+    .fh { font-family:var(--serif); font-size:1.95rem; font-weight:300; color:var(--ink); margin-bottom:6px; text-align:center; }
+    .fsub { font-size:.84rem; font-weight:300; color:var(--ink-soft); margin-bottom:38px; text-align:center; }
+
+    .sopts { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:26px; }
+    .sopt { padding:18px 20px; border:1px solid var(--line); cursor:none; transition:var(--t); background:var(--ice); }
+    .sopt.sel { border-color:var(--blue); background:rgba(53,126,166,.06); }
+    .sopt-name { font-size:.86rem; color:var(--ink); margin-bottom:3px; font-weight:400; }
+    .sopt-desc { font-size:.72rem; color:var(--ink-soft); }
+
+    .frow { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .fld { display:flex; flex-direction:column; gap:7px; margin-bottom:14px; }
+    .fld label { font-size:.61rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft); }
+    .fld input, .fld select, .fld textarea {
+      background:var(--ice); border:1px solid var(--line);
+      color:var(--ink); font-family:var(--sans); font-size:.9rem; font-weight:300;
+      padding:14px 16px; outline:none; transition:border-color .3s; width:100%;
+    }
+    .fld input::placeholder, .fld textarea::placeholder { color:var(--ink-soft); opacity:.6; }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color:var(--blue); }
+    .fld select { appearance:none; cursor:none; }
+
+    .tgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:22px; }
+    .tslot {
+      padding:12px 8px; text-align:center;
+      border:1px solid var(--line); cursor:none; transition:var(--t);
+      font-size:.76rem; color:var(--ink-soft); background:var(--ice);
+    }
+    .tslot.av:hover,.tslot.sel { border-color:var(--blue); color:var(--blue); background:rgba(53,126,166,.06); }
+    .tslot.na { opacity:.32; cursor:not-allowed; }
+
+    .fnav { display:flex; gap:14px; justify-content:center; margin-top:38px; }
+
+    .bk-confirm { text-align:center; padding:38px 0; }
+    .bk-star { font-size:2.4rem; color:var(--gilt); margin-bottom:18px; }
+    .bk-ch { font-family:var(--serif); font-size:2.3rem; font-weight:300; color:var(--ink); margin-bottom:12px; }
+    .bk-cp { font-size:.9rem; color:var(--ink-soft); line-height:1.8; }
+
+    /* ━━━━ FOOTER ━━━━ */
+    footer { background:var(--blue-dd); padding:88px 84px 52px; }
+    .ft-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:80px; margin-bottom:66px; }
+    .ft-logo {
+      font-family:var(--serif); font-size:1.15rem; font-weight:400;
+      letter-spacing:.18em; color:var(--cream); text-decoration:none; display:block; margin-bottom:20px;
+    }
+    .ft-tag { font-size:.85rem; font-weight:300; line-height:1.85; color:var(--ice-soft); max-width:290px; }
+    .ft-col h5 { font-size:.61rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gilt-l); margin-bottom:22px; }
+    .ft-col ul { list-style:none; display:flex; flex-direction:column; gap:11px; }
+    .ft-col ul a { font-size:.85rem; font-weight:300; color:var(--ice-soft); text-decoration:none; transition:color .3s; }
+    .ft-col ul a:hover { color:var(--gilt-l); }
+    .ft-bot { display:flex; justify-content:space-between; align-items:center; padding-top:38px; border-top:1px solid rgba(233,240,244,.1); }
+    .ft-copy { font-size:.73rem; color:var(--ice-soft); }
+    .ft-copy span { color:var(--gilt-l); }
+    .ft-legal { display:flex; gap:26px; }
+    .ft-legal a { font-size:.69rem; color:var(--ice-soft); text-decoration:none; }
+    .ft-legal a:hover { color:var(--gilt-l); }
+
+    /* ━━━━ STICKY CTA ━━━━ */
+    #sticky {
+      position:fixed; bottom:0; left:0; right:0; z-index:900;
+      transform:translateY(100%); transition:transform .6s var(--ease-lux);
+    }
+    #sticky.vis { transform:translateY(0); }
+    .sticky-inner {
+      background:rgba(12,42,56,.96); backdrop-filter:blur(20px);
+      border-top:1px solid rgba(184,155,94,.3);
+      padding:19px 84px; display:flex; align-items:center; justify-content:space-between;
+    }
+    .sticky-msg { font-family:var(--serif); font-size:1.18rem; font-weight:300; color:var(--cream); }
+    .sticky-msg em { font-style:italic; color:var(--gilt-l); }
+    .sticky-r { display:flex; align-items:center; gap:24px; }
+    .intent-ui { display:flex; align-items:center; gap:10px; }
+    .intent-lbl { font-size:.57rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ice-soft); }
+    .intent-track { width:108px; height:2px; background:rgba(233,240,244,.16); }
+    .intent-fill { height:100%; background:var(--gilt-l); width:0%; transition:width .9s var(--ease-lux); }
+    #sticky .btn-gold { background:var(--gilt); color:var(--blue-dd); }
+    #sticky .btn-gold::after { background:var(--gilt-l); }
+
+    /* ━━━━ CHATBOT ━━━━ */
+    #chatbot { position:fixed; bottom:108px; right:38px; z-index:950; }
+    .cht-toggle {
+      width:60px; height:60px; background:var(--blue); border:none; border-radius:50%;
+      cursor:none; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 12px 36px -8px rgba(12,42,56,.6);
+      transition:transform .32s var(--ease-lux), background-color .5s;
+    }
+    .cht-toggle:hover { background:var(--blue-l); }
+    .cht-toggle svg { fill:var(--cream); width:23px; height:23px; }
+    .cht-panel {
+      position:absolute; bottom:72px; right:0; width:378px;
+      background:var(--cream); border:1px solid var(--line);
+      box-shadow:0 30px 80px -20px rgba(12,42,56,.5);
+      display:none; flex-direction:column; overflow:hidden; transform-origin:bottom right;
+    }
+    .cht-panel.op { display:flex; animation:chop .4s var(--ease-lux) forwards; }
+    @keyframes chop { from{opacity:0;transform:scale(.95) translateY(8px)} to{opacity:1;transform:scale(1) translateY(0)} }
+
+    .cht-head {
+      background:var(--blue-d); padding:18px 22px;
+      display:flex; align-items:center; gap:12px;
+    }
+    .cht-av {
+      width:38px; height:38px; background:var(--gilt); border-radius:50%;
+      display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--blue-dd); flex-shrink:0;
+    }
+    .cht-name { font-size:.86rem; font-weight:500; color:var(--cream); }
+    .cht-online { font-size:.68rem; color:var(--ice-soft); display:flex; align-items:center; gap:5px; }
+    .odot { width:6px; height:6px; background:#4FB59E; border-radius:50%; animation:blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    .cht-msgs {
+      height:262px; overflow-y:auto; padding:18px 22px;
+      display:flex; flex-direction:column; gap:13px;
+      scrollbar-width:thin; scrollbar-color:rgba(53,126,166,.25) transparent;
+    }
+    .cmsg { display:flex; flex-direction:column; gap:3px; }
+    .cmsg.bot { align-items:flex-start; }
+    .cmsg.usr { align-items:flex-end; }
+    .cbubble { padding:11px 15px; font-size:.82rem; font-weight:300; line-height:1.58; max-width:84%; }
+    .bot .cbubble { background:var(--ice); color:var(--ink); border-radius:2px 12px 12px 12px; }
+    .usr .cbubble { background:var(--blue); color:var(--cream); border-radius:12px 2px 12px 12px; }
+    .ccta {
+      display:inline-block; margin-top:8px; font-size:.6rem; letter-spacing:.13em;
+      text-transform:uppercase; color:var(--cream); background:var(--blue);
+      padding:8px 15px; text-decoration:none; cursor:none; border:none; font-weight:500;
+    }
+
+    .priority-block {
+      background:rgba(184,155,94,.12); border-top:1px solid rgba(184,155,94,.3);
+      padding:14px 22px; display:none;
+    }
+    .priority-block.show { display:block; }
+    .pb-badge { font-size:.57rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gilt); margin-bottom:6px; font-weight:500; }
+    .pb-text { font-size:.78rem; color:var(--ink-soft); margin-bottom:10px; }
+
+    .cht-chips {
+      display:flex; flex-wrap:wrap; gap:7px;
+      padding:13px 22px 4px; border-top:1px solid var(--line);
+    }
+    .chip {
+      font-family:var(--sans); font-size:.66rem; font-weight:400; letter-spacing:.04em;
+      color:var(--blue); background:transparent;
+      border:1px solid rgba(53,126,166,.32); border-radius:40px;
+      padding:7px 13px; cursor:none; transition:var(--t); white-space:nowrap;
+    }
+    .chip:hover { background:var(--blue); color:var(--cream); border-color:var(--blue); }
+
+    .cht-input-row { padding:11px 22px 16px; display:flex; gap:10px; }
+    #cht-in {
+      flex:1; background:var(--ice); border:1px solid var(--line); color:var(--ink);
+      font-family:var(--sans); font-size:.82rem; padding:10px 13px; outline:none;
+    }
+    #cht-in:focus { border-color:var(--blue); }
+    #cht-in::placeholder { color:var(--ink-soft); opacity:.6; }
+    .cht-send {
+      background:var(--blue); border:none; width:40px; height:40px;
+      display:flex; align-items:center; justify-content:center;
+      cursor:none; flex-shrink:0; transition:var(--t);
+    }
+    .cht-send:hover { background:var(--blue-l); }
+    .cht-send svg { fill:var(--cream); width:15px; height:15px; }
+
+    /* ━━━━ EXIT INTENT ━━━━ */
+    #exit { position:fixed; inset:0; z-index:9500; display:none; align-items:center; justify-content:center; }
+    #exit.show { display:flex; }
+    .exit-ov { position:absolute; inset:0; background:rgba(12,42,56,.78); backdrop-filter:blur(8px); }
+    .exit-box {
+      position:relative; z-index:2;
+      background:var(--cream); border:1px solid var(--line);
+      box-shadow:0 50px 100px -30px rgba(12,42,56,.6);
+      padding:80px 72px; max-width:600px; width:92%; text-align:center;
+      animation:epop .5s var(--ease-lux) forwards;
+    }
+    @keyframes epop { from{opacity:0;transform:translateY(26px) scale(.97)} to{opacity:1;transform:none} }
+    .exit-star { font-size:1.9rem; color:var(--gilt); margin-bottom:24px; }
+    .exit-h {
+      font-family:var(--serif); font-size:2.4rem; font-weight:300;
+      color:var(--ink); line-height:1.18; margin-bottom:14px;
+    }
+    .exit-h em { font-style:italic; color:var(--blue); }
+    .exit-p { font-size:.9rem; font-weight:300; color:var(--ink-soft); line-height:1.72; margin-bottom:32px; }
+    .exit-form { display:flex; gap:0; margin-bottom:16px; }
+    .exit-form input {
+      flex:1; background:var(--ice); border:1px solid var(--line); border-right:none;
+      color:var(--ink); font-family:var(--sans); font-size:.9rem; padding:16px 18px; outline:none;
+    }
+    .exit-form input:focus { border-color:var(--blue); }
+    .exit-form input::placeholder { color:var(--ink-soft); opacity:.6; }
+    .exit-form button {
+      background:var(--blue); border:none; padding:16px 30px;
+      font-family:var(--sans); font-size:.67rem; font-weight:500;
+      letter-spacing:.18em; text-transform:uppercase; color:var(--cream); cursor:none; transition:var(--t);
+    }
+    .exit-form button:hover { background:var(--blue-l); }
+    .exit-dismiss { font-size:.69rem; color:var(--ink-soft); cursor:none; background:none; border:none; text-decoration:underline; transition:color .3s; }
+    .exit-dismiss:hover { color:var(--blue); }
+
+    /* ━━━━ DASHBOARD ━━━━ */
+    #dash {
+      position:fixed; top:80px; right:20px; width:330px;
+      background:var(--blue-dd); border:1px solid rgba(184,155,94,.28);
+      z-index:8000; display:none;
+      box-shadow:0 30px 80px -20px rgba(12,42,56,.7);
+    }
+    #dash.show { display:block; }
+    .dash-head { padding:14px 20px; border-bottom:1px solid rgba(233,240,244,.1); display:flex; justify-content:space-between; align-items:center; }
+    .dash-title { font-size:.61rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gilt-l); }
+    .dash-live { display:flex; align-items:center; gap:5px; font-size:.6rem; color:#4FB59E; }
+    .dash-body { padding:18px 20px; }
+    .dash-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; }
+    .dm { background:rgba(233,240,244,.04); border:1px solid rgba(233,240,244,.08); padding:14px; }
+    .dm-val { font-family:var(--serif); font-size:1.75rem; font-weight:300; color:var(--cream); line-height:1; }
+    .dm-lbl { font-size:.57rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ice-soft); margin-top:4px; }
+    .dbar-row { margin-bottom:13px; }
+    .dbar-labels { display:flex; justify-content:space-between; margin-bottom:5px; font-size:.69rem; color:var(--ice-soft); }
+    .dbar-track { height:3px; background:rgba(233,240,244,.08); }
+    .dbar-fill { height:100%; background:var(--gilt); transition:width 1.2s var(--ease-lux); }
+    .dsvc-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid rgba(233,240,244,.06); }
+    .dsvc-name { font-size:.74rem; color:var(--ice-soft); }
+    .dsvc-n { font-size:.71rem; color:var(--gilt-l); }
+
+    /* ━━━━ AMBIENT BACKGROUND DRIFT — gentle continuous loop ━━━━ */
+    @keyframes bgDrift {
+      0%   { background-position:38% 34%; }
+      100% { background-position:62% 66%; }
+    }
+    #hbg, #phil-bg, .cine-bg, .testi-bg, .pricing-bg, .bk-bg {
+      animation:bgDrift 19s ease-in-out infinite alternate;
+    }
+    #phil-bg    { animation-duration:24s; }
+    #cine-silk  { animation-duration:16s; }
+    .pricing-bg { animation-duration:22s; }
+    .bk-bg      { animation-duration:27s; }
+    @media(prefers-reduced-motion:reduce){
+      #hbg,#phil-bg,.cine-bg,.testi-bg,.pricing-bg,.bk-bg,
+      .mq-track,.pt,.h-scroll-line,.odot { animation:none !important; }
+      html { scroll-behavior:auto; }
+    }
+
+    /* ━━━━ RESPONSIVE ━━━━ */
+    @media(max-width:1100px) {
+      .svc-grid { grid-template-columns:repeat(2,1fr); }
+      .pricing-grid { grid-template-columns:1fr; }
+      .testi-grid { grid-template-columns:1fr; }
+      .ft-top { grid-template-columns:1fr 1fr; gap:48px; }
+    }
+    @media(max-width:768px) {
+      nav { padding:18px 22px; }
+      nav.sc { padding:13px 22px; }
+      .nav-links { display:none; }
+      .nav-logo { font-size:.56rem; letter-spacing:.03em; gap:5px; }
+      .nav-book { font-size:.53rem; letter-spacing:.08em; padding:10px 13px; }
+      .hero-wrap { padding:0 26px; }
+      #h-h1 { font-size:clamp(2.7rem,9.5vw,3.5rem); }
+      #h-p { font-size:.92rem; }
+      #h-acts { flex-direction:column; align-items:flex-start; gap:13px; }
+      .btn { padding:16px 36px; }
+      .h-stats { right:26px; gap:24px; }
+      .h-stats .stat:first-child { display:none; }
+      .h-scroll { left:26px; }
+      .phil-wrap { padding:120px 26px; }
+      .phil-ov { background:linear-gradient(180deg, rgba(233,240,244,.95) 0%, rgba(233,240,244,.82) 55%, rgba(233,240,244,.92) 100%); }
+      .cine { height:auto; min-height:60vh; padding:90px 0; }
+      .svc-wrap,.testi-wrap,.pricing-wrap,.xf-wrap,.bk-wrap { padding:0 24px; }
+      .svc-grid { grid-template-columns:1fr; }
+      .auth-panel { padding-left:26px; padding-right:26px; }
+      .auth-dots { left:26px; }
+      .xf-figure { padding:8px; }
+      .xf-tag { bottom:16px; padding:7px 12px; font-size:.54rem; }
+      .xf-tag.bf { left:16px; } .xf-tag.af { right:16px; }
+      .funnel-box { padding:40px 24px; }
+      .frow { grid-template-columns:1fr; }
+      .sopts { grid-template-columns:1fr; }
+      .tgrid { grid-template-columns:repeat(2,1fr); }
+      footer { padding:62px 24px 38px; }
+      .ft-top { grid-template-columns:1fr; gap:38px; }
+      .ft-bot { flex-direction:column; gap:14px; text-align:center; }
+      .sticky-inner { padding:15px 24px; flex-direction:column; gap:13px; text-align:center; }
+      .intent-ui { display:none; }
+      #chatbot { right:16px; bottom:84px; }
+      .cht-panel { width:300px; right:-6px; }
+      .exit-box { padding:50px 30px; }
+      #dash { display:none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="curtain"><span class="curtain-mark">✦</span></div>
+  <div id="progress"></div>
+  <div class="grain"></div>
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo"><span class="nav-star">✦</span> Lumina Dental Studio</a>
+    <ul class="nav-links">
+      <li><a href="#services">Treatments</a></li>
+      <li><a href="#transformation">Gallery</a></li>
+      <li><a href="#pricing">Investment</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+    </ul>
+    <a href="#booking" class="nav-book">Book Consultation</a>
+  </nav>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section id="hero">
+    <div id="hbg"></div>
+    <div class="h-overlay"></div>
+    <div class="h-wave"></div>
+    <div class="particles" id="pts"></div>
+
+    <div class="hero-wrap">
+      <div id="h-eye">Beverly Hills · Private Practice</div>
+      <h1 id="h-h1">The Art of<br><em>The Perfect Smile</em></h1>
+      <p id="h-p">Elite cosmetic dentistry for those who demand perfection.<br>Veneers. Invisalign Elite. Full smile design.<br>By private appointment only.</p>
+      <div id="h-acts">
+        <a href="#booking" class="btn btn-gold" id="hero-book"><span>Book Private Consultation</span></a>
+        <a href="#transformation" class="btn btn-ghost">View Smile Gallery</a>
+      </div>
+    </div>
+
+    <div class="h-scroll" id="h-scroll">
+      <div class="h-scroll-line"></div>
+      <span class="h-scroll-lbl">Scroll to discover</span>
+    </div>
+
+    <div class="h-stats" id="h-stats">
+      <div class="stat">
+        <div class="stat-n"><span class="count" data-to="2">0</span><em>k+</em></div>
+        <div class="stat-l">Smiles Transformed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n"><span class="count" data-to="18">0</span><em>yr</em></div>
+        <div class="stat-l">Clinical Excellence</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n"><span class="count" data-to="100">0</span><em>%</em></div>
+        <div class="stat-l">Private Practice</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ MARQUEE ══════════ -->
+  <div class="marquee">
+    <div class="mq-track">
+      <div class="mq-item">Porcelain Veneers <span class="mq-dot"></span> Invisalign Elite <span class="mq-dot"></span> Smile Design <span class="mq-dot"></span> Premium Whitening <span class="mq-dot"></span> Dental Implants <span class="mq-dot"></span> Beverly Hills <span class="mq-dot"></span> Private Consultations <span class="mq-dot"></span> 18 Years of Excellence <span class="mq-dot"></span></div>
+      <div class="mq-item">Porcelain Veneers <span class="mq-dot"></span> Invisalign Elite <span class="mq-dot"></span> Smile Design <span class="mq-dot"></span> Premium Whitening <span class="mq-dot"></span> Dental Implants <span class="mq-dot"></span> Beverly Hills <span class="mq-dot"></span> Private Consultations <span class="mq-dot"></span> 18 Years of Excellence <span class="mq-dot"></span></div>
+    </div>
+  </div>
+
+  <!-- ══════════ PHILOSOPHY ══════════ -->
+  <section id="philosophy">
+    <div id="phil-bg"></div>
+    <div class="phil-ov"></div>
+    <div class="phil-wrap">
+      <div class="phil-text">
+        <div class="eyebrow reveal">Our Philosophy</div>
+        <h2 class="phil-h reveal">
+          Precision is not<br>
+          a standard —<br>
+          <em>it is the only option.</em>
+        </h2>
+        <p class="reveal">At Lumina, we approach every smile as an architect approaches a landmark. Each curve, each proportion, each shade is engineered with surgical intent and refined with artistic precision.</p>
+        <p class="reveal">Our clientele includes executives, athletes, and public figures who require results beyond the ordinary. We offer no shortcuts. No compromises. Only transformation.</p>
+        <div class="reveal" style="margin-top:36px;">
+          <a href="#booking" class="btn btn-gold"><span>Begin Your Journey</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CINEMATIC BAND — CRAFT ══════════ -->
+  <section class="cine">
+    <div class="cine-bg" id="cine-craft" style="background-image:url('./images/instruments.webp')"></div>
+    <div class="cine-scrim"></div>
+    <div class="cine-inner">
+      <div class="eyebrow c reveal" style="margin-bottom:6px;">The Lumina Standard</div>
+      <h2 class="cine-h reveal">Every instrument calibrated.<br>Every detail <em>deliberate.</em></h2>
+    </div>
+  </section>
+
+  <!-- ══════════ SERVICES ══════════ -->
+  <section id="services">
+    <div id="svc-bg"></div>
+    <div class="svc-wrap">
+      <div class="svc-head">
+        <div class="eyebrow c reveal">Treatment Menu</div>
+        <h2 class="headline reveal" style="text-align:center;margin-top:20px;">Elite Cosmetic <em>Dentistry</em></h2>
+      </div>
+      <div class="svc-grid">
+
+        <div class="scard reveal" data-svc="veneers">
+          <div class="scard-num">01</div>
+          <div class="scard-icon">
+            <svg viewBox="0 0 48 48">
+              <ellipse cx="24" cy="26" rx="14" ry="18" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 22 C10 14 17 8 24 8 C31 8 38 14 38 22" stroke-linecap="round"/>
+              <path d="M17 28 Q24 34 31 28" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="scard-name">Porcelain Veneers</div>
+          <p class="scard-desc">Hand-crafted ultra-thin porcelain veneers delivering luminous, flawless results indistinguishable from natural enamel.</p>
+          <a href="#booking" class="scard-link">Begin Consultation →</a>
+        </div>
+
+        <div class="scard reveal" data-svc="invisalign">
+          <div class="scard-num">02</div>
+          <div class="scard-icon">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 24 L24 8 L40 24 L24 40 Z" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M8 24 L40 24 M24 8 L24 40" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="scard-name">Invisalign Elite</div>
+          <p class="scard-desc">Clear aligner therapy at the highest designation level — discreet, precise, and managed by a diamond-tier provider.</p>
+          <a href="#booking" class="scard-link">Begin Consultation →</a>
+        </div>
+
+        <div class="scard reveal" data-svc="whitening">
+          <div class="scard-num">03</div>
+          <div class="scard-icon">
+            <svg viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="10" stroke-linecap="round"/>
+              <path d="M24 6V12 M24 36V42 M6 24H12 M36 24H42 M11 11L15.2 15.2 M32.8 32.8L37 37 M37 11L32.8 15.2 M15.2 32.8L11 37" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="scard-name">Luminescence Whitening</div>
+          <p class="scard-desc">Clinical-grade whitening systems delivering dramatic results in a single session, calibrated to each client's enamel profile.</p>
+          <a href="#booking" class="scard-link">Begin Consultation →</a>
+        </div>
+
+        <div class="scard reveal" data-svc="smile_design">
+          <div class="scard-num">04</div>
+          <div class="scard-icon">
+            <svg viewBox="0 0 48 48">
+              <path d="M7 24 Q24 42 41 24 Q24 6 7 24Z" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M15 22 Q20 30 33 27" stroke-linecap="round"/>
+              <circle cx="17" cy="19" r="1.8" fill="var(--blue)" stroke="none"/>
+              <circle cx="31" cy="19" r="1.8" fill="var(--blue)" stroke="none"/>
+            </svg>
+          </div>
+          <div class="scard-name">Full Smile Design</div>
+          <p class="scard-desc">A comprehensive cosmetic treatment plan combining multiple modalities to architect a complete smile transformation.</p>
+          <a href="#booking" class="scard-link">Begin Consultation →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TRANSFORMATION ══════════ -->
+  <section id="transformation">
+    <div class="xf-wrap">
+      <div class="xf-head">
+        <div class="eyebrow c reveal">Before &amp; After</div>
+        <h2 class="headline reveal" style="text-align:center;margin-top:20px;">The Lumina <em>Transformation</em></h2>
+        <p class="reveal" style="text-align:center;font-size:.92rem;color:var(--ink-soft);margin-top:16px;font-weight:300;">A single Signature treatment — documented, unretouched.</p>
+      </div>
+
+      <figure class="xf-figure reveal">
+        <img src="./images/before-after.webp" alt="A Lumina client's smile before and after a Signature veneer treatment">
+        <span class="xf-tag bf">Before</span>
+        <span class="xf-tag af">After ✦</span>
+      </figure>
+      <p class="xf-note reveal">Result achieved with The Lumina Signature · eight porcelain veneers</p>
+    </div>
+  </section>
+
+  <!-- ══════════ CINEMATIC BAND — SILK (dark) ══════════ -->
+  <section class="cine dark">
+    <div class="cine-bg" id="cine-silk" style="background-image:url('./images/waves.webp')"></div>
+    <div class="cine-scrim"></div>
+    <div class="cine-inner">
+      <div class="eyebrow c reveal" style="margin-bottom:6px;">The Experience</div>
+      <h2 class="cine-h reveal">A practice composed like<br><em>a private commission.</em></h2>
+    </div>
+  </section>
+
+  <!-- ══════════ AUTHORITY (PINNED) ══════════ -->
+  <section id="authority">
+    <div class="auth-pin" id="auth-sticky">
+      <div class="auth-bg" id="auth-bg"></div>
+      <div class="auth-ov"></div>
+      <div class="auth-wrap">
+        <div class="auth-panels" id="auth-panels">
+
+          <div class="auth-panel">
+            <span class="auth-bignum"><span class="count" data-to="18">0</span></span>
+            <h3 class="auth-title">Eighteen Years of<br><em>Uncompromised Excellence</em></h3>
+            <p class="auth-body">Lumina Dental Studio was founded on a single principle: that cosmetic dentistry should be indistinguishable from nature at its finest. Eighteen years later, that principle remains the only standard we accept.</p>
+          </div>
+
+          <div class="auth-panel">
+            <span class="auth-bignum"><span class="count" data-to="2">0</span>k</span>
+            <h3 class="auth-title">Two Thousand Smiles,<br><em>Each One Unique</em></h3>
+            <p class="auth-body">Every treatment plan at Lumina begins with a comprehensive smile assessment, detailed facial mapping, and a bespoke design process. We do not offer templates — we offer transformations.</p>
+          </div>
+
+          <div class="auth-panel">
+            <span class="auth-bignum">✦</span>
+            <h3 class="auth-title">Exclusively Private,<br><em>By Appointment Only</em></h3>
+            <p class="auth-body">We operate as a fully private practice. No waiting rooms. No assembly lines. Each client receives the undivided attention of our principal clinician, in a setting designed for discretion and comfort.</p>
+          </div>
+
+        </div>
+        <div class="auth-dots" id="auth-dots">
+          <div class="auth-dot on"></div>
+          <div class="auth-dot"></div>
+          <div class="auth-dot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TESTIMONIALS ══════════ -->
+  <section id="testimonials">
+    <div class="testi-bg"></div>
+    <div class="testi-wrap">
+      <div class="testi-head">
+        <div class="eyebrow c reveal">Client Voices</div>
+        <h2 class="headline reveal" style="text-align:center;margin-top:20px;">What Our Clients <em>Say</em></h2>
+      </div>
+      <div class="testi-grid">
+        <div class="tcard reveal">
+          <div class="tcard-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="tcard-q">"</div>
+          <p class="tcard-text">I've worked with aesthetic specialists in London, New York, and Tokyo. Lumina is in a category entirely its own. The precision is extraordinary.</p>
+          <div class="tcard-author">
+            <div class="tcard-av">M</div>
+            <div><div class="tcard-name">Marcus A.</div><div class="tcard-role">Managing Director, Private Equity</div></div>
+          </div>
+        </div>
+        <div class="tcard reveal">
+          <div class="tcard-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="tcard-q">"</div>
+          <p class="tcard-text">My smile has been photographed thousands of times. After Lumina, I finally stopped editing myself out. That confidence is everything.</p>
+          <div class="tcard-author">
+            <div class="tcard-av">S</div>
+            <div><div class="tcard-name">Serena K.</div><div class="tcard-role">Television Host &amp; Producer</div></div>
+          </div>
+        </div>
+        <div class="tcard reveal">
+          <div class="tcard-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="tcard-q">"</div>
+          <p class="tcard-text">The process was unlike anything I expected. Clinical, yes — but deeply personal. They understand a smile is fundamental to identity.</p>
+          <div class="tcard-author">
+            <div class="tcard-av">J</div>
+            <div><div class="tcard-name">James L.</div><div class="tcard-role">Attorney &amp; Partner</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PRICING ══════════ -->
+  <section id="pricing">
+    <div class="pricing-bg"></div>
+    <div class="pricing-wrap">
+      <div class="pricing-head">
+        <div class="eyebrow c reveal">Treatment Investment</div>
+        <h2 class="headline reveal" style="text-align:center;margin-top:20px;">Three Private <em>Tiers</em></h2>
+        <p class="reveal" style="text-align:center;font-size:.88rem;color:var(--ink-soft);margin-top:14px;max-width:440px;margin-left:auto;margin-right:auto;font-weight:300;">All pricing confirmed following your private consultation. Investment reflects the exclusivity of care.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pcard reveal">
+          <div class="ptier">Tier I — Essential</div>
+          <div class="pname">The Lumina Edit</div>
+          <div class="pprice">Investment confirmed at consultation</div>
+          <div class="phr"></div>
+          <ul class="plist">
+            <li>Professional Luminescence Whitening</li>
+            <li>Smile Assessment &amp; Mapping</li>
+            <li>Custom Shade Selection</li>
+            <li>Post-Treatment Maintenance Plan</li>
+            <li>2-Year Follow-Up Protocol</li>
+          </ul>
+          <a href="#booking" class="pbtn out" data-tier="essential">Request Consultation</a>
+        </div>
+        <div class="pcard feat reveal">
+          <div class="ptier">Tier II — Signature</div>
+          <div class="pname">The Lumina Signature</div>
+          <div class="pprice">Investment confirmed at consultation</div>
+          <div class="phr"></div>
+          <ul class="plist">
+            <li>4–8 Porcelain Veneers (hand-crafted)</li>
+            <li>Full Smile Digital Design Preview</li>
+            <li>Invisalign Elite Integration (optional)</li>
+            <li>Composite Bonding &amp; Contouring</li>
+            <li>Dedicated Client Liaison</li>
+            <li>5-Year Treatment Warranty</li>
+          </ul>
+          <a href="#booking" class="pbtn" data-tier="signature">Request Consultation</a>
+        </div>
+        <div class="pcard reveal">
+          <div class="ptier">Tier III — Couture</div>
+          <div class="pname">Full Smile Couture</div>
+          <div class="pprice">Investment confirmed at consultation</div>
+          <div class="phr"></div>
+          <ul class="plist">
+            <li>Complete Smile Reconstruction</li>
+            <li>Full Upper &amp; Lower Arch Veneers</li>
+            <li>Invisalign Elite Full Treatment</li>
+            <li>Implants (where required)</li>
+            <li>Private Aftercare Suite Access</li>
+            <li>Lifetime Maintenance Partnership</li>
+          </ul>
+          <a href="#booking" class="pbtn out" data-tier="couture">Request Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ BOOKING ══════════ -->
+  <section id="booking">
+    <div class="bk-bg"></div>
+    <div class="bk-wrap">
+      <div class="bk-head">
+        <div class="eyebrow c reveal">Private Consultation</div>
+        <h2 class="headline reveal" style="text-align:center;margin-top:20px;">Reserve Your <em>Appointment</em></h2>
+      </div>
+
+      <div class="funnel-box reveal">
+        <div class="fsteps">
+          <div class="fstep-dot on" id="fd1">1</div>
+          <div class="fstep-line"></div>
+          <div class="fstep-dot" id="fd2">2</div>
+          <div class="fstep-line"></div>
+          <div class="fstep-dot" id="fd3">3</div>
+        </div>
+
+        <div class="fpanel on" id="fp1">
+          <div class="fh">Select Your Treatment</div>
+          <div class="fsub">Choose the area of interest for your consultation</div>
+          <div class="sopts" id="sopts">
+            <div class="sopt" data-svc="veneers"><div class="sopt-name">Porcelain Veneers</div><div class="sopt-desc">Smile transformation with hand-crafted porcelain</div></div>
+            <div class="sopt" data-svc="invisalign"><div class="sopt-name">Invisalign Elite</div><div class="sopt-desc">Discreet alignment with Diamond-tier precision</div></div>
+            <div class="sopt" data-svc="whitening"><div class="sopt-name">Luminescence Whitening</div><div class="sopt-desc">Clinical-grade whitening in a single session</div></div>
+            <div class="sopt" data-svc="smile_design"><div class="sopt-name">Full Smile Design</div><div class="sopt-desc">Comprehensive multi-modality transformation</div></div>
+          </div>
+          <div class="fnav"><button class="btn btn-gold" data-fn="next" data-step="1"><span>Continue</span></button></div>
+        </div>
+
+        <div class="fpanel" id="fp2">
+          <div class="fh">Your Contact Details</div>
+          <div class="fsub">All information held in strict confidence</div>
+          <div class="frow">
+            <div class="fld"><label>First Name</label><input type="text" id="f-fn" placeholder="Alexandra"></div>
+            <div class="fld"><label>Last Name</label><input type="text" id="f-ln" placeholder="Chen"></div>
+          </div>
+          <div class="fld"><label>Email Address</label><input type="email" id="f-em" placeholder="your@email.com"></div>
+          <div class="fld"><label>Phone Number</label><input type="tel" id="f-ph" placeholder="+1 (310) 000-0000"></div>
+          <div class="fld">
+            <label>How did you hear about us?</label>
+            <select id="f-src">
+              <option value="" disabled selected>Select source</option>
+              <option>Personal referral</option>
+              <option>Google Search</option>
+              <option>Social Media</option>
+              <option>Press / Editorial</option>
+              <option>Returning client</option>
+            </select>
+          </div>
+          <div class="fnav">
+            <button class="btn btn-ghost" data-fn="back" data-step="2">Back</button>
+            <button class="btn btn-gold" data-fn="next" data-step="2"><span>Continue</span></button>
+          </div>
+        </div>
+
+        <div class="fpanel" id="fp3">
+          <div class="fh">Select a Time</div>
+          <div class="fsub">Available consultations — Beverly Hills Private Clinic</div>
+          <div class="fld"><label>Preferred Date</label><input type="date" id="f-dt"></div>
+          <div class="tgrid" id="tgrid">
+            <div class="tslot av">9:00 AM</div>
+            <div class="tslot na">10:00 AM</div>
+            <div class="tslot av">11:30 AM</div>
+            <div class="tslot av">1:00 PM</div>
+            <div class="tslot na">2:00 PM</div>
+            <div class="tslot av">3:00 PM</div>
+            <div class="tslot av">4:30 PM</div>
+            <div class="tslot na">5:00 PM</div>
+          </div>
+          <div class="fld">
+            <label>Additional Notes (optional)</label>
+            <textarea id="f-notes" placeholder="Any specific concerns or questions for your consultation…" rows="3"></textarea>
+          </div>
+          <div class="fnav">
+            <button class="btn btn-ghost" data-fn="back" data-step="3">Back</button>
+            <button class="btn btn-gold" data-fn="submit"><span>Confirm Consultation</span></button>
+          </div>
+        </div>
+
+        <div class="fpanel" id="fp-c">
+          <div class="bk-confirm">
+            <div class="bk-star">✦</div>
+            <div class="bk-ch">Consultation Confirmed</div>
+            <p class="bk-cp">Your private consultation request has been received.<br>A member of the Lumina team will contact you within 2 hours to confirm your appointment details.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="ft-top">
+      <div>
+        <a href="#" class="ft-logo">✦ LUMINA DENTAL STUDIO</a>
+        <p class="ft-tag">Elite cosmetic dentistry for discerning clients. Private practice by appointment. Beverly Hills, California.</p>
+      </div>
+      <div class="ft-col">
+        <h5>Treatments</h5>
+        <ul>
+          <li><a href="#services">Porcelain Veneers</a></li>
+          <li><a href="#services">Invisalign Elite</a></li>
+          <li><a href="#services">Luminescence Whitening</a></li>
+          <li><a href="#services">Full Smile Design</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Practice</h5>
+        <ul>
+          <li><a href="#philosophy">Our Philosophy</a></li>
+          <li><a href="#transformation">Smile Gallery</a></li>
+          <li><a href="#testimonials">Client Stories</a></li>
+          <li><a href="#pricing">Investment</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#booking">Book Consultation</a></li>
+          <li><a href="#">Beverly Hills, CA</a></li>
+          <li><a href="#">Private Inquiries</a></li>
+          <li><a href="#">Press &amp; Media</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <p class="ft-copy">© 2026 <span>Lumina Dental Studio</span>. All rights reserved.</p>
+      <div class="ft-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">HIPAA Notice</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════ STICKY CTA ══════════ -->
+  <div id="sticky">
+    <div class="sticky-inner">
+      <div class="sticky-msg" id="sticky-msg">Ready for a smile that opens <em>every door?</em></div>
+      <div class="sticky-r">
+        <div class="intent-ui">
+          <span class="intent-lbl">Intent</span>
+          <div class="intent-track"><div class="intent-fill" id="intent-fill"></div></div>
+        </div>
+        <a href="#booking" class="btn btn-gold" id="sticky-btn"><span id="sticky-btn-txt">View Smile Options</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ CHATBOT ══════════ -->
+  <div id="chatbot">
+    <button class="cht-toggle" id="cht-tog">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.06L2 22l4.94-1.38A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+    </button>
+    <div class="cht-panel" id="cht-panel">
+      <div class="cht-head">
+        <div class="cht-av">✦</div>
+        <div>
+          <div class="cht-name">Lumina Smile Assistant</div>
+          <div class="cht-online"><span class="odot"></span> Online · Responds instantly</div>
+        </div>
+      </div>
+      <div class="cht-msgs" id="cht-msgs">
+        <div class="cmsg bot"><div class="cbubble">Welcome to Lumina Dental Studio. I can assist with treatments, pricing, scheduling, or anything else. How may I help you today?</div></div>
+      </div>
+      <div class="priority-block" id="pb">
+        <div class="pb-badge">✦ Priority Access Available</div>
+        <div class="pb-text">Same-week consultations are available for priority clients.</div>
+        <a href="#booking" class="ccta">Book Priority Consultation</a>
+      </div>
+      <div class="cht-chips" id="cht-chips">
+        <button class="chip" data-q="What treatments do you offer">Treatments</button>
+        <button class="chip" data-q="How much does it cost">Pricing</button>
+        <button class="chip" data-q="I would like to book a consultation">Book Now</button>
+        <button class="chip" data-q="Show me before and after results">Before &amp; After</button>
+        <button class="chip" data-q="Where are you located">Location</button>
+      </div>
+      <div class="cht-input-row">
+        <input type="text" id="cht-in" placeholder="Ask about treatments, pricing, booking…">
+        <button class="cht-send" id="cht-send"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ EXIT INTENT ══════════ -->
+  <div id="exit">
+    <div class="exit-ov" id="exit-ov"></div>
+    <div class="exit-box">
+      <div class="exit-star">✦</div>
+      <h3 class="exit-h">Before You Leave,<br><em>Get Your Free Assessment</em></h3>
+      <p class="exit-p">Receive a complimentary Smile Assessment report tailored to your goals — no obligation, no appointment required.</p>
+      <form class="exit-form" id="exit-form">
+        <input type="email" id="exit-email" placeholder="Your email address">
+        <button type="submit">Get Assessment</button>
+      </form>
+      <button class="exit-dismiss" id="exit-dis">No thank you, I'll leave without it</button>
+    </div>
+  </div>
+
+  <!-- ══════════ ANALYTICS DASHBOARD ══════════ -->
+  <div id="dash">
+    <div class="dash-head">
+      <span class="dash-title">Lead Intelligence</span>
+      <span class="dash-live"><span class="odot"></span> Live</span>
+    </div>
+    <div class="dash-body">
+      <div class="dash-grid">
+        <div class="dm"><div class="dm-val" id="d-leads">0</div><div class="dm-lbl">Leads Today</div></div>
+        <div class="dm"><div class="dm-val" id="d-hot">0</div><div class="dm-lbl">Hot Leads</div></div>
+        <div class="dm"><div class="dm-val" id="d-score">0</div><div class="dm-lbl">Intent Score</div></div>
+        <div class="dm"><div class="dm-val" id="d-cr">0%</div><div class="dm-lbl">Conversion Rate</div></div>
+      </div>
+      <div class="dbar-row">
+        <div class="dbar-labels"><span>Chatbot Engagement</span><span id="dc-pct">0%</span></div>
+        <div class="dbar-track"><div class="dbar-fill" id="dc-bar" style="width:0%"></div></div>
+      </div>
+      <div class="dbar-row">
+        <div class="dbar-labels"><span>Gallery Interaction</span><span id="dg-pct">0%</span></div>
+        <div class="dbar-track"><div class="dbar-fill" id="dg-bar" style="width:0%"></div></div>
+      </div>
+      <div class="dbar-row">
+        <div class="dbar-labels"><span>Funnel Entry</span><span id="df-pct">0%</span></div>
+        <div class="dbar-track"><div class="dbar-fill" id="df-bar" style="width:0%"></div></div>
+      </div>
+      <div class="dbar-labels" style="margin-top:14px;margin-bottom:8px;"><span>Top Services</span></div>
+      <div class="dsvc-row"><span class="dsvc-name">Porcelain Veneers</span><span class="dsvc-n" id="ds-v">0</span></div>
+      <div class="dsvc-row"><span class="dsvc-name">Smile Design</span><span class="dsvc-n" id="ds-s">0</span></div>
+      <div class="dsvc-row"><span class="dsvc-name">Invisalign Elite</span><span class="dsvc-n" id="ds-i">0</span></div>
+      <div class="dsvc-row"><span class="dsvc-name">Whitening</span><span class="dsvc-n" id="ds-w">0</span></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+  'use strict';
+
+  /* ══ INTENT ENGINE ══ */
+  const intent = (() => {
+    let score = parseInt(localStorage.getItem('lm_score') || '0');
+    const cbs = [];
+    if (localStorage.getItem('lm_vis') === '1') score = Math.min(100, score + 10);
+    localStorage.setItem('lm_vis', '1');
+    function add(pts) {
+      score = Math.min(100, score + pts);
+      localStorage.setItem('lm_score', score);
+      cbs.forEach(fn => fn(score, state()));
+    }
+    function state() { return score >= 80 ? 'ready' : score >= 60 ? 'hot' : score >= 30 ? 'warm' : 'cold'; }
+    function on(fn) { cbs.push(fn); }
+    return { add, state, on, get score() { return score; } };
+  })();
+
+  /* ══ ANALYTICS ══ */
+  const analytics = (() => {
+    let evts = JSON.parse(localStorage.getItem('lm_evts') || '[]');
+    let svcs = JSON.parse(localStorage.getItem('lm_svcs') || '{}');
+    let leads = 0, hot = 0, convs = 0;
+    function track(e, d = {}) {
+      evts.push({ e, d, t: Date.now() });
+      localStorage.setItem('lm_evts', JSON.stringify(evts.slice(-200)));
+      _upd();
+    }
+    function trackSvc(s) { svcs[s] = (svcs[s] || 0) + 1; localStorage.setItem('lm_svcs', JSON.stringify(svcs)); _upd(); }
+    function addLead(isHot) { leads++; if (isHot) hot++; _upd(); }
+    function addConv() { convs++; _upd(); }
+    function _upd() {
+      const $ = id => document.getElementById(id);
+      if (!$('d-leads')) return;
+      $('d-leads').textContent = leads;
+      $('d-hot').textContent = hot;
+      $('d-score').textContent = Math.round(intent.score);
+      $('d-cr').textContent = leads ? Math.round(convs / leads * 100) + '%' : '0%';
+      const total = Math.max(1, leads);
+      const cp = Math.min(100, Math.round(evts.filter(e => e.e === 'chat').length / total * 100));
+      const gp = Math.min(100, Math.round(evts.filter(e => e.e === 'gallery').length * 40));
+      const fp = Math.min(100, Math.round(evts.filter(e => e.e === 'funnel').length / total * 100));
+      $('dc-pct').textContent = cp + '%'; $('dc-bar').style.width = cp + '%';
+      $('dg-pct').textContent = gp + '%'; $('dg-bar').style.width = gp + '%';
+      $('df-pct').textContent = fp + '%'; $('df-bar').style.width = fp + '%';
+      $('ds-v').textContent = svcs['veneers'] || 0;
+      $('ds-s').textContent = svcs['smile_design'] || 0;
+      $('ds-i').textContent = svcs['invisalign'] || 0;
+      $('ds-w').textContent = svcs['whitening'] || 0;
+    }
+    return { track, trackSvc, addLead, addConv };
+  })();
+
+  /* ══ MOCK CRM ══ */
+  function pushCRM(data) {
+    const lead = {
+      id: 'ld_' + Date.now(), ...data,
+      score: intent.score, state: intent.state(),
+      ts: new Date().toISOString(), pipeline: 'Lumina Consultation'
+    };
+    const existing = JSON.parse(localStorage.getItem('lm_crm') || '[]');
+    existing.push(lead);
+    localStorage.setItem('lm_crm', JSON.stringify(existing));
+    console.info('[CRM] Lead:', lead);
+    analytics.addLead(lead.score >= 60);
+    if (lead.score >= 80) console.info('[CRM] HOT LEAD —', lead.id);
+  }
+
+  /* ══ CHATBOT — DETERMINISTIC KEYWORD ROUTER ══ */
+  const chatbot = (() => {
+    let open = false;
+    const tog   = document.getElementById('cht-tog');
+    const panel = document.getElementById('cht-panel');
+    const msgs  = document.getElementById('cht-msgs');
+    const inp   = document.getElementById('cht-in');
+    const send  = document.getElementById('cht-send');
+    const pb    = document.getElementById('pb');
+
+    function toggle() {
+      open = !open;
+      panel.classList.toggle('op', open);
+      if (open) { intent.add(10); analytics.track('chat'); }
+    }
+    function addMsg(text, type) {
+      const d = document.createElement('div');
+      d.className = 'cmsg ' + type;
+      d.innerHTML = `<div class="cbubble">${text}</div>`;
+      msgs.appendChild(d);
+      msgs.scrollTop = 999999;
+    }
+    function botReply(text, cta) {
+      const d = document.createElement('div');
+      d.className = 'cmsg bot';
+      let h = `<div class="cbubble">${text}`;
+      if (cta) h += `<br><br><a href="${cta.href}" class="ccta">${cta.label}</a>`;
+      h += '</div>';
+      d.innerHTML = h;
+      msgs.appendChild(d);
+      msgs.scrollTop = 999999;
+    }
+    function route(raw) {
+      const t = raw.toLowerCase();
+      if (/veneer|invisalign|whiten|cosmetic|smile|design|treatment|service/.test(t)) {
+        botReply('Lumina specialises in porcelain veneers, Invisalign Elite, Luminescence Whitening, and full smile design. Would you like to book a consultation?', { href:'#booking', label:'Book Consultation' });
+        const svc = t.includes('veneer') ? 'veneers' : t.includes('invisalign') ? 'invisalign' : t.includes('whiten') ? 'whitening' : 'smile_design';
+        analytics.trackSvc(svc);
+      } else if (/price|cost|expensive|pricing|invest|fee|how much/.test(t)) {
+        botReply('We offer three private treatment tiers — Essential, Signature, and Couture — all confirmed following your private consultation.');
+        intent.add(20);
+      } else if (/book|appoint|schedul|reserv|consult|availab|same.?week/.test(t)) {
+        botReply('You can schedule a private consultation with our clinical team. Priority availability is offered for immediate enquiries.', { href:'#booking', label:'Reserve Appointment' });
+        intent.add(40);
+      } else if (/before|after|result|transform|gallery|photo|pic/.test(t)) {
+        botReply('You can view verified client transformations in our Smile Gallery section above.', { href:'#transformation', label:'View Gallery' });
+        intent.add(25); analytics.track('gallery');
+      } else if (/where|address|location|clinic|office|beverly|find/.test(t)) {
+        botReply('Lumina Dental Studio operates from Beverly Hills, California. We also serve select private clients globally via our partnership network.');
+      } else if (/hi|hello|hey|good\s?(morning|afternoon|evening)/.test(t)) {
+        botReply('Welcome to Lumina. How may I assist you today — treatments, pricing, or booking a consultation?');
+      } else {
+        botReply('Please clarify — I\'m here to assist with treatments, pricing, or booking a consultation.');
+      }
+      if (intent.score >= 60) pb.classList.add('show');
+    }
+    function ask(text) {
+      addMsg(text, 'usr');
+      setTimeout(() => route(text), 620);
+    }
+    function sendMsg() {
+      const v = inp.value.trim(); if (!v) return;
+      inp.value = '';
+      ask(v);
+    }
+    tog.addEventListener('click', toggle);
+    send.addEventListener('click', sendMsg);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
+    document.querySelectorAll('#cht-chips .chip').forEach(c => {
+      c.addEventListener('click', () => ask(c.dataset.q));
+    });
+    return { toggle };
+  })();
+
+  /* ══ BOOKING FUNNEL ══ */
+  const funnel = (() => {
+    let step = 1, selSvc = null, selTime = null;
+    function render() {
+      const panels = { '1':'fp1', '2':'fp2', '3':'fp3', 'c':'fp-c' };
+      Object.entries(panels).forEach(([key, id]) => {
+        const p = document.getElementById(id);
+        if (p) p.classList.toggle('on', String(step) === key);
+      });
+      [1,2,3].forEach(i => {
+        const d = document.getElementById('fd' + i);
+        if (!d) return;
+        d.classList.toggle('on', step === i);
+        d.classList.toggle('dn', typeof step === 'number' && step > i);
+      });
+    }
+    function next(from) {
+      if (from === 1) {
+        if (!selSvc) { document.querySelectorAll('.sopt').forEach(o => { o.style.borderColor = 'rgba(53,126,166,.55)'; }); return; }
+        intent.add(40); analytics.track('funnel'); analytics.trackSvc(selSvc);
+      }
+      if (from === 2) {
+        const em = document.getElementById('f-em').value.trim();
+        const fn = document.getElementById('f-fn').value.trim();
+        if (!em || !fn) return;
+        pushCRM({ firstName: fn, lastName: document.getElementById('f-ln').value.trim(), email: em, phone: document.getElementById('f-ph').value.trim(), service: selSvc, source: document.getElementById('f-src').value });
+      }
+      step = from + 1;
+      render();
+    }
+    function back(from) { step = from - 1; render(); }
+    function submit() {
+      if (!selTime) return;
+      analytics.addConv(); intent.add(10);
+      step = 'c'; render();
+    }
+    function init() {
+      document.querySelectorAll('[data-fn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fn = btn.dataset.fn, st = parseInt(btn.dataset.step);
+          if (fn === 'next') next(st);
+          else if (fn === 'back') back(st);
+          else if (fn === 'submit') submit();
+        });
+      });
+      document.querySelectorAll('.sopt').forEach(o => {
+        o.addEventListener('click', () => {
+          document.querySelectorAll('.sopt').forEach(x => x.classList.remove('sel'));
+          o.classList.add('sel'); selSvc = o.dataset.svc;
+        });
+      });
+      document.querySelectorAll('.tslot.av').forEach(s => {
+        s.addEventListener('click', () => {
+          document.querySelectorAll('.tslot').forEach(x => x.classList.remove('sel'));
+          s.classList.add('sel'); selTime = s.textContent.trim();
+        });
+      });
+      document.querySelectorAll('.pbtn[data-tier]').forEach(b => {
+        b.addEventListener('click', e => {
+          e.preventDefault();
+          intent.add(20); analytics.track('pricing_click', { tier: b.dataset.tier });
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+    return { next, back, submit, init };
+  })();
+
+  /* ══ STICKY CTA ══ */
+  function initSticky() {
+    const bar  = document.getElementById('sticky');
+    const fill = document.getElementById('intent-fill');
+    const msg  = document.getElementById('sticky-msg');
+    const txt  = document.getElementById('sticky-btn-txt');
+    window.addEventListener('scroll', () => {
+      bar.classList.toggle('vis', window.scrollY > window.innerHeight * 0.6);
+    });
+    intent.on((score, state) => {
+      fill.style.width = score + '%';
+      if (state === 'ready') { msg.innerHTML = 'Same-week availability — <em>reserve your consultation now.</em>'; txt.textContent = 'Book Consultation'; }
+      else if (state === 'hot') { msg.innerHTML = 'You qualify for our <em>priority consultation</em> programme.'; txt.textContent = 'Check Eligibility'; }
+      else if (state === 'warm') { msg.innerHTML = 'Ready to discover your <em>smile potential?</em>'; txt.textContent = 'View Smile Options'; }
+      else { msg.innerHTML = 'Ready for a smile that opens <em>every door?</em>'; txt.textContent = 'View Smile Options'; }
+    });
+  }
+
+  /* ══ EXIT INTENT ══ */
+  function initExit() {
+    const modal = document.getElementById('exit');
+    let shown = sessionStorage.getItem('lm_exit') === '1';
+    document.addEventListener('mouseleave', e => {
+      if (e.clientY < 0 && !shown) {
+        shown = true; sessionStorage.setItem('lm_exit', '1');
+        modal.classList.add('show');
+      }
+    });
+    document.getElementById('exit-ov').addEventListener('click', () => modal.classList.remove('show'));
+    document.getElementById('exit-dis').addEventListener('click', () => modal.classList.remove('show'));
+    document.getElementById('exit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('exit-email').value.trim();
+      if (!email) return;
+      pushCRM({ email, source: 'exit_intent' });
+      intent.add(15);
+      document.querySelector('.exit-form').innerHTML = '<p style="color:var(--blue);font-size:.92rem;padding:16px 0;text-align:center;font-weight:400;">✦ Your assessment is on its way.</p>';
+      setTimeout(() => modal.classList.remove('show'), 2400);
+    });
+  }
+
+  /* ══ CUSTOM CURSOR ══ */
+  function initCursor() {
+    const dot  = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate(${mx - 3.5}px,${my - 3.5}px)`;
+    });
+    (function follow() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.transform = `translate(${rx - 17}px,${ry - 17}px)`;
+      requestAnimationFrame(follow);
+    })();
+    document.querySelectorAll('a,button,.sopt,.tslot,.scard,.pcard,.chip').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('chov'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('chov'));
+    });
+    const darkSel = ['#hero', '.cine.dark', '#authority', 'footer'];
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting && en.intersectionRatio > 0.5) {
+          document.body.classList.toggle('on-dark', darkSel.some(s => en.target.matches(s)));
+        }
+      });
+    }, { threshold: [0.5] });
+    darkSel.forEach(s => document.querySelectorAll(s).forEach(el => obs.observe(el)));
+  }
+
+  /* ══ MAGNETIC BUTTONS ══ */
+  function initMagnetic() {
+    document.querySelectorAll('.btn-gold, .nav-book, .cht-toggle').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top - r.height / 2;
+        el.style.transform = `translate(${x * 0.28}px, ${y * 0.4}px)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  /* ══ SCROLL PROGRESS ══ */
+  function initProgress() {
+    const bar = document.getElementById('progress');
+    function upd() {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    upd();
+  }
+
+  /* ══ CURTAIN CLEANUP ══ */
+  function initCurtain() {
+    setTimeout(() => {
+      const c = document.getElementById('curtain');
+      if (c) c.style.display = 'none';
+    }, 2500);
+  }
+
+  /* ══ PARTICLES ══ */
+  function initParticles() {
+    const c = document.getElementById('pts');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'pt';
+      const s = Math.random() * 2.4 + 1;
+      p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:${Math.random()*50}%;--d:${6+Math.random()*10}s;--e:${Math.random()*9}s;--op:${.16+Math.random()*.34};`;
+      c.appendChild(p);
+    }
+  }
+
+  /* ══ HERO HEADLINE — split into words ══ */
+  function splitWords(el) {
+    const frag = [];
+    el.childNodes.forEach(node => {
+      if (node.nodeName === 'BR') { frag.push('<br>'); }
+      else if (node.nodeType === 3) {
+        node.textContent.trim().split(/\s+/).filter(Boolean)
+          .forEach(w => frag.push(`<span class="wd">${w}</span>`));
+      } else if (node.nodeName === 'EM') {
+        const words = node.textContent.trim().split(/\s+/).filter(Boolean)
+          .map(w => `<span class="wd">${w}</span>`).join(' ');
+        frag.push(`<em>${words}</em>`);
+      }
+    });
+    el.innerHTML = frag.join(' ');
+  }
+
+  /* ══ GSAP ANIMATIONS ══ */
+  function initGSAP() {
+    gsap.registerPlugin(ScrollTrigger);
+    const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const h1 = document.getElementById('h-h1');
+    splitWords(h1);
+    gsap.set('#h-h1', { opacity: 1 });
+
+    if (RM) {
+      // Reduced motion — present everything statically, no entrance/parallax
+      revealAll();
+      gsap.set('#h-h1 .wd', { opacity: 1, yPercent: 0, filter: 'none' });
+    } else {
+      gsap.set('#h-h1 .wd', { opacity: 0, yPercent: 60, filter: 'blur(8px)' });
+
+      const tl = gsap.timeline({ delay: 0.5 });
+      tl.to('#hbg',      { scale: 1.07, duration: 10, ease: 'none' }, 0)
+        .to('#h-eye',    { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: 'power3.out' }, 0.5)
+        .to('#h-h1 .wd', { opacity: 1, yPercent: 0, filter: 'blur(0px)', duration: 1, ease: 'power3.out', stagger: 0.07 }, 0.7)
+        .to('#h-p',      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: 'power3.out' }, 1.35)
+        .to('#h-acts',   { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, 1.6)
+        .to('#h-stats',  { opacity: 1, duration: 0.9, ease: 'power2.out' }, 1.8)
+        .to('#h-scroll', { opacity: 1, duration: 0.9, ease: 'power2.out' }, 2.0);
+
+      gsap.to('#hbg', {
+        yPercent: 13, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+      gsap.to('.hero-wrap', {
+        yPercent: -13, opacity: 0.5, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'center top', end: 'bottom top', scrub: 1 }
+      });
+      const drift = (sel, trig, amt) => gsap.fromTo(sel,
+        { yPercent: -amt },
+        { yPercent: amt, ease: 'none',
+          scrollTrigger: { trigger: trig, start: 'top bottom', end: 'bottom top', scrub: 1 } }
+      );
+      drift('#phil-bg',    '#philosophy',   12);
+      drift('.testi-bg',   '#testimonials', 11);
+      drift('.pricing-bg', '#pricing',      11);
+      drift('.bk-bg',      '#booking',      11);
+
+      gsap.fromTo('#cine-craft', { yPercent: -12, scale: 1.14 },
+        { yPercent: 12, scale: 1, ease: 'none',
+          scrollTrigger: { trigger: '#cine-craft', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+      gsap.fromTo('#cine-silk', { yPercent: -12, scale: 1.14 },
+        { yPercent: 12, scale: 1, ease: 'none',
+          scrollTrigger: { trigger: '#cine-silk', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    }
+
+    const panels = document.getElementById('auth-panels');
+    const dots   = document.querySelectorAll('.auth-dot');
+    let lastIdx  = 0;
+    ScrollTrigger.create({
+      trigger: '#authority', start: 'top top', end: 'bottom bottom',
+      pin: '#auth-sticky', scrub: 1,
+      onUpdate(self) {
+        const idx = Math.min(2, Math.floor(self.progress * 3 + 0.05));
+        if (idx !== lastIdx) {
+          lastIdx = idx;
+          dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+        }
+        gsap.set(panels, { xPercent: -idx * 33.333 });
+      }
+    });
+
+    if (!RM) {
+      const isHeadline = el => el.matches('.headline, .phil-h, .cine-h');
+      gsap.utils.toArray('.reveal:not(.scard):not(.tcard):not(.pcard)').forEach(el => {
+        if (isHeadline(el)) {
+          gsap.fromTo(el,
+            { opacity: 0, y: 30, filter: 'blur(8px)', clipPath: 'inset(0 0 112% 0)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)', clipPath: 'inset(0 0 -14% 0)',
+              duration: 1.3, ease: 'power3.out',
+              scrollTrigger: { trigger: el, start: 'top 88%' } });
+        } else {
+          gsap.fromTo(el,
+            { opacity: 0, y: 26, filter: 'blur(7px)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)',
+              duration: 1, ease: 'power3.out',
+              scrollTrigger: { trigger: el, start: 'top 90%' } });
+        }
+      });
+      gsap.fromTo('.scard', { opacity: 0, y: 34, filter: 'blur(8px)' }, {
+        opacity: 1, y: 0, filter: 'blur(0px)', stagger: 0.1, duration: 0.95, ease: 'power3.out',
+        scrollTrigger: { trigger: '.svc-grid', start: 'top 82%' }
+      });
+      gsap.fromTo('.tcard', { opacity: 0, y: 30, filter: 'blur(8px)' }, {
+        opacity: 1, y: 0, filter: 'blur(0px)', stagger: 0.13, duration: 0.95, ease: 'power3.out',
+        scrollTrigger: { trigger: '.testi-grid', start: 'top 82%' }
+      });
+      gsap.fromTo('.pcard', { opacity: 0, y: 30, scale: 0.98, filter: 'blur(8px)' }, {
+        opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', stagger: 0.12, duration: 0.95, ease: 'power3.out',
+        scrollTrigger: { trigger: '.pricing-grid', start: 'top 82%' }
+      });
+    }
+
+    // Count-up numbers
+    gsap.utils.toArray('.count').forEach(el => {
+      const to = parseInt(el.dataset.to, 10);
+      if (RM) { el.textContent = to; return; }
+      const inHero = !!el.closest('#hero');
+      ScrollTrigger.create({
+        trigger: inHero ? '#hero' : el,
+        start: inHero ? 'top top' : 'top 95%',
+        once: true,
+        onEnter() {
+          const o = { v: 0 };
+          gsap.to(o, {
+            v: to, duration: 1.8, delay: inHero ? 2.0 : 0, ease: 'power2.out',
+            onUpdate() { el.textContent = Math.round(o.v); }
+          });
+        }
+      });
+    });
+
+    let s30 = false, s70 = false;
+    ScrollTrigger.create({
+      trigger: 'body', start: 'top top', end: 'bottom bottom',
+      onUpdate(self) {
+        if (self.progress > 0.3 && !s30) { s30 = true; intent.add(8); }
+        if (self.progress > 0.7 && !s70) { s70 = true; intent.add(15); }
+      }
+    });
+    ScrollTrigger.create({
+      trigger: '#pricing', start: 'top 70%', once: true,
+      onEnter() { intent.add(20); analytics.track('pricing_view'); }
+    });
+    ScrollTrigger.create({
+      trigger: '#transformation', start: 'top 65%', once: true,
+      onEnter() { intent.add(25); analytics.track('gallery'); }
+    });
+  }
+
+  /* ══ NAV + DASHBOARD ══ */
+  function initNav() {
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('sc', window.scrollY > 60);
+    });
+  }
+  function initDash() {
+    const dash = document.getElementById('dash');
+    document.addEventListener('keydown', e => {
+      if (e.altKey && e.shiftKey && e.key === 'A') dash.classList.toggle('show');
+    });
+  }
+
+  /* ══ BOOT ══ */
+  function revealAll() {
+    document.querySelectorAll('.reveal').forEach(el => {
+      el.style.opacity = 1; el.style.transform = 'none'; el.style.filter = 'none'; el.style.clipPath = 'none';
+    });
+    ['h-eye','h-h1','h-p','h-acts','h-stats','h-scroll'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.style.opacity = 1; el.style.transform = 'none'; el.style.filter = 'none'; }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initCurtain();
+    initCursor();
+    initMagnetic();
+    initProgress();
+    initParticles();
+    initNav();
+    initSticky();
+    initExit();
+    initDash();
+    funnel.init();
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      initGSAP();
+    } else {
+      revealAll();
+    }
+    document.getElementById('hero-book')?.addEventListener('click', () => {
+      intent.add(40); analytics.track('funnel');
+    });
+  });
+  </script>
+</body>
+</html>
